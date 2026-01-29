@@ -13,4 +13,5 @@ WORKDIR /app
 # The jar file will be in app/build/libs/ inside the workspace
 COPY --from=builder /workspace/app/build/libs/*.jar app.jar
 EXPOSE 8080
-ENTRYPOINT ["java", "-jar", "app.jar"]
+EXPOSE 50051
+ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:50051 -jar app.jar"]
